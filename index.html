@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Service Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🚗 Vehicle Service Manager</h1>
+  <p>Manage vehicle services easily</p>
+</header>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat">
+      <h2 id="total">0</h2>
+      <p>Total Services</p>
+    </div>
+    <div class="stat">
+      <h2 id="pending">0</h2>
+      <p>Pending</p>
+    </div>
+    <div class="stat">
+      <h2 id="completed">0</h2>
+      <p>Completed</p>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <h2 id="formTitle">Add Vehicle Service</h2>
+
+    <form id="serviceForm">
+      <input type="hidden" id="editId">
+
+      <input type="text" id="customer"
+        placeholder="Customer Name" required>
+
+      <input type="tel" id="phone"
+        placeholder="Phone Number" required>
+
+      <input type="text" id="vehicle"
+        placeholder="Vehicle Model" required>
+
+      <input type="text" id="number"
+        placeholder="Vehicle Registration Number" required>
+
+      <select id="serviceType" required>
+        <option value="">Select Service Type</option>
+        <option>General Service</option>
+        <option>Oil Change</option>
+        <option>Engine Repair</option>
+        <option>Brake Repair</option>
+        <option>Tyre Replacement</option>
+        <option>Full Service</option>
+      </select>
+
+      <input type="date" id="date" required>
+
+      <input type="number" id="cost"
+        placeholder="Service Cost (₹)" min="0" step="0.01" required>
+
+      <select id="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+
+      <button type="submit" id="submitBtn">Add Service</button>
+    </form>
+  </section>
+
+  <section class="records">
+    <h2>Service Records</h2>
+
+    <input type="text" id="search"
+      placeholder="Search customer or vehicle number...">
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Vehicle</th>
+            <th>Number</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Cost</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="serviceList"></tbody>
+      </table>
+    </div>
+
+    <p id="emptyMessage">No service records found.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Vehicle Service Management System | HTML CSS JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
